@@ -1,4 +1,3 @@
-# Page Contents
 * [Application Architecture](#application-architecture)
 * [Building & Running the REST API](#building--running-the-rest-api)
     * [Preparing the database for Notes API](#preparing-the-database-for-notes-api)
