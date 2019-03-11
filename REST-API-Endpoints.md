@@ -1,4 +1,3 @@
-# REST API Endpoints
 Here is a description of all the endpoints & operations available in the Notes REST API.
 
 For an overview on the API, go to the [API's general documentation](https://github.com/KevinWhy/Assessment1/wiki/Notes-REST-API).
