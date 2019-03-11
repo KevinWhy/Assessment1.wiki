@@ -1,3 +1,14 @@
+# Page Contents
+* [Running the REST API](#running-the-rest-api)
+* [REST API Endpoints](#rest-api-endpoints)
+    * [Notes Collection Endpoint](#notes-collection-endpoint)
+        * [GET List of Notes](#get-list-of-notes)
+        * [POST a New Note](#post-a-new-note)
+    * [Specific Note Endpoint](#specific-noteendpoint)
+        * [GET Specific Note](#get-specific-note)
+        * [PUT Specific Note](#put-specific-note)
+        * [PATCH Specific Note](#patch-specific-note)
+        * [DELETE Specific Note](#delete-specific-note)
 
 # Running the REST API
 Run MySQL, add the user, build the jar, & run the jar. <TODO: Actual instructions>
