@@ -3,6 +3,7 @@ Program was built, tested, & ran on Java 11.
 **Note:** When I refer to "Terminal", it is the same thing as the "command line".
 
 * [Application Architecture](#application-architecture)
+* [Two Sets of Instructions?](#two-sets-of-instructions)
 * [Testing the Notes REST API...](#testing-the-notes-rest-api)
     * [with Eclipse](#testing-with-eclipse)
     * [via a Terminal](#alternatively-testing-via-a-terminal)
@@ -24,10 +25,11 @@ This Java application uses Spring Boot & Spring Web to deploy a REST API.
     - Also, null notes are **not** allowed in the database.
     - However, empty notes **are** allowed in the database.
 
+# Two Sets of Instructions?
+I wrote the program in Eclipse, so the easiest way to test it is probably via Eclipse. However, since many people don't use Eclipse, I included a set of instructions that *should* work from any terminal.
+
 # Testing the Notes REST API
 ## Testing with Eclipse
-I wrote the program in Eclipse, so the easiest way to test it is probably via Eclipse. However, since many others don't use Eclipse, I included a set of instructions that *should* work from any terminal.
-
 Instructions assume you have the M2Eclipse add-on. It might require some JUnit add-on as well.
 1. Download the source code.
 2. In Eclipse, go to File > Import, and select "Existing Maven Projects".
