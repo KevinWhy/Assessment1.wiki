@@ -1,6 +1,5 @@
 * [Application Architecture](#application-architecture)
 * [Building & Running the REST API](#building--running-the-rest-api)
-    * [Preparing the database for Notes API](#preparing-the-database-for-notes-api)
     * Building the code...
         * [with Eclipse](#building-the-code-with-eclipse)
         * [with Maven](#building-the-code-with-maven)
@@ -8,25 +7,12 @@
 
 # Application Architecture
 This Java application uses Spring Boot & Spring Web to deploy a REST API.
-- MySQL is used to store the data.
+- [H2](http://www.h2database.com/html/main.html) is used to store the data.
+        - It's an SQL database engine with slightly different syntax.
     - For simplicity, notes are limited to 255 characters in length.
     - However, empty notes **are** allowed in the database.
 
 # Building & Running the REST API
-## Preparing the database for Notes API
-All of the SQL needed to setup the program is stored in this file: [Example-Notes-Database.sql](https://github.com/KevinWhy/Assessment1/blob/master/Example-Notes-Database.sql)
-
-It creates the SQL user, the notes database, and some example data in the database.
-
-Here's one way to run the file:
-1. Download the SQL file above.
-2. Log into phpMyAdmin with an admin user.
-3. From the home page, click the "Import" tab.
-4. Browse for the sql file downloaded in step 1.
-5. Finally, click "Go" to run it.
-
-Once the database is setup, continue to the next section.
-
 ## Building the code with Eclipse
 I wrote the program in Eclipse, so the easiest way to build it is probably via Eclipse:
 
@@ -51,17 +37,19 @@ Instructions assume you installed Maven.
 
 ## Running the Notes REST API
 Once the jar has been built, you can run it.
-1. Ensure the SQL user & database has been set up, and run MySQL.
-    - **Note:** The program assumes that MySQL is on port 3306. (This is set in [applications.properties](https://github.com/KevinWhy/Assessment1/blob/master/KevinY_Notes%20Rest%20API/src/main/resources/application.properties))
-    - **Warning:** The coding assessment requires the REST API to run on port 80, so ensure that port 80 is free!
-    - If you're running MySQL with Apache, you might need to change Apache's server port to something else, like 5000.
+1. Download the sample database: [notesDB.mv.db](https://github.com/KevinWhy/Assessment1/blob/master/notesDB.mv.db)
+    - Move that file into the folder with the jar (aka: the `KevinY_Notes Rest API/target` folder)
+    - **Note:** If the database isn't moved into the jar's folder, the program will create a very similar looking file... and still cause errors.
+        - This is because program was configured for deployment, where the database format shouldn't be changed randomly.
+        - **Note:** Configuration is defined by: [application.properties](https://github.com/KevinWhy/Assessment1/blob/master/KevinY_Notes%20Rest%20API/src/main/resources/application.properties)... specifically: `spring.jpa.hibernate.ddl-auto`
 2. Open a terminal, and navigate to the `KevinY_Notes Rest API/target` folder.
 3. Execute this command: `java -jar notes-rest-0.0.1-SNAPSHOT.jar`
     - If the version changes, replace the `notes-rest-0.0.1-SNAPSHOT.jar` with the actual jar's name.
     - The Notes REST API will be deployed to `http://localhost/api/notes/`
 
 **Alternatively:** If you already imported the project into Eclipse, you don't need to use a terminal.
-1. Follow the original instructions' Step 1.
+1. Follow the original run instructions' Step 1.
+    - However, the database file must be placed in the `KevinY_Notes Rest API` folder instead.
 2. Open Eclipse, and open the `notes-rest` project.
 3. Run the project's `Main` class as a Java program.
 
